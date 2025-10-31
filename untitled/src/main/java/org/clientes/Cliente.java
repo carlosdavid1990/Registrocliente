@@ -1,9 +1,16 @@
 
 
-package org.cliente;
+package org.clientes;
 
+import jakarta.persistence.*;
 
+import java.util.List;
+
+@Entity
+@Table(name = "clientes")
 public class Cliente {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     private String nombre;
     private String apellidos;
@@ -26,7 +33,6 @@ public class Cliente {
         this.fechaNacimiento = fechaNacimiento;
         this.email = email;
     }
-
 
 
 

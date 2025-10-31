@@ -1,13 +1,17 @@
 package org.example;
 
-import org.example.ClienteManager;
 
+import org.clientes.Cliente;
+
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Scanner;
 
 class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        ClienteManager manager = new ClienteManager();
+        ClienteManager clienteManager = new ClienteManager();
+        List < Cliente > clientes = new LinkedList<>();
         int opcion = 0;
 
         do {
@@ -19,40 +23,54 @@ class Main {
             System.out.println("5. Buscar por ciudad");
             System.out.println("6. Salir");
             System.out.print("Elige una opción: ");
+            while (!sc.hasNextInt()) {
+                System.out.print("Por favor ingresa un número válido: ");
+                sc.next();
+            }
             opcion = sc.nextInt();
             sc.nextLine();
 
+
             switch (opcion) {
                 case 1:
+                    Cliente nuevoCliente = new Cliente();
                     System.out.print("Nombre: ");
-                    String nombre = sc.nextLine();
+                    nuevoCliente.setNombre(String.valueOf(sc.nextLine()));
                     System.out.print("Apellidos: ");
-                    String apellidos = sc.nextLine();
+                    nuevoCliente.setApellidos(String.valueOf(sc.nextLine()));
                     System.out.print("Ciudad: ");
-                    String ciudad = sc.nextLine();
+                    nuevoCliente.setCiudad(String.valueOf(sc.nextLine()));
                     System.out.print("Teléfono: ");
-                    String telefono = sc.nextLine();
+                    nuevoCliente.setTelefono(String.valueOf(sc.nextLine()));
                     System.out.print("sexo: ");
-                    String sexo = sc.nextLine();
+                    nuevoCliente.setSexo(String.valueOf(sc.nextLine()));
                     System.out.print("fecha de nacimiento: ");
-                    String fechaNacimiento = sc.nextLine();
+                    nuevoCliente.setFechaNacimiento(String.valueOf(sc.nextLine()));
                     System.out.print("email: ");
-                    String email = sc.nextLine();
+                  nuevoCliente.setEmail(String.valueOf(sc.nextLine()));
+                  ClienteManager.agregarCliente(nuevoCliente);
+                  break;
 
 
-                    if (nombre.isEmpty() || apellidos.isEmpty() ) {
-                        System.out.println("⚠️ El nombre y los apellidos son obligatorios.");
+
+                case 2:
+                    List<Cliente> lista = clienteManager.listarClientes();
+                    if (lista == null || lista.isEmpty()) {
+                        System.out.println("⚠️ No hay clientes registrados.");
                     } else {
-                        manager.agregarCliente(nombre, apellidos, ciudad, telefono, sexo, fechaNacimiento, email);
+                        for (Cliente cl : lista) {
+                            System.out.println(cl);
+                        }
                     }
                     break;
 
-                case 2:
-                    manager.listarClientes();
-
-                    break;
-
                 case 3:
+
+                    List<Cliente> listaActualizar = clienteManager.listarClientes();
+                    if (listaActualizar == null || listaActualizar.isEmpty()) {
+                        break;
+                    }
+
                     System.out.print("ID del cliente a actualizar: ");
                     int idActualizar = sc.nextInt();
                     sc.nextLine();
@@ -60,19 +78,31 @@ class Main {
                     String nuevaCiudad = sc.nextLine();
                     System.out.print("Nuevo teléfono: ");
                     String nuevoTelefono = sc.nextLine();
-                    manager.actualizarCliente(idActualizar, nuevaCiudad, nuevoTelefono);
+                    clienteManager.actualizarCliente(idActualizar, nuevaCiudad, nuevoTelefono);
                     break;
 
                 case 4:
+
+                    List<Cliente> listaEliminar = clienteManager.listarClientes();
+                    if (listaEliminar == null || listaEliminar.isEmpty()) {
+                        break;
+                    }
+
                     System.out.print("ID del cliente a eliminar: ");
                     int idEliminar = sc.nextInt();
-                    manager.eliminarCliente(idEliminar);
+                    sc.nextLine();
+                    clienteManager.eliminarCliente(idEliminar);
                     break;
+
+
+
+
 
                 case 5:
                     System.out.print("Ciudad a buscar: ");
                     String ciudadBuscar = sc.nextLine();
-                    manager.buscarPorCiudad(ciudadBuscar);
+                    clienteManager.buscarPorCiudad(ciudadBuscar);
+
                     break;
 
                 case 6:
